@@ -15,4 +15,7 @@ enum Config {
 
     static let fairFrom = 750
     static let poorAbove = 1000
+
+    static let slackStatusExpiration: TimeInterval = 15 * 60
+    static let slackRefreshInterval: TimeInterval = 5 * 60
 }

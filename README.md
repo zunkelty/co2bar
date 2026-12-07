@@ -46,6 +46,35 @@ To update, run `git -C ~/co2bar pull && ~/co2bar/build.sh install`. After an upd
 
 To use a different board, click **Change Board…** in the menu, or run `~/co2bar/build.sh install "<BOARD_URL>"` again.
 
+## Slack status (optional)
+
+CO2 Bar can update your Slack status with the live reading across the three tiers:
+
+- **Below 750 ppm:** 🌿 `CO₂ <ppm> ppm`
+- **750 to 1000 ppm:** 🫠 `CO₂ <ppm> ppm`
+- **Above 1000 ppm:** 💀 `CO₂ <ppm> ppm`
+
+Statuses expire automatically after 15 minutes (refreshed while readings are fresh), and any custom or calendar status you already have set is left untouched.
+
+To set it up:
+
+1. Open [api.slack.com/apps](https://api.slack.com/apps) → **Create New App** → **From a manifest**, pick your workspace, and paste:
+   ```yaml
+   display_information:
+     name: CO2 Bar
+   oauth_config:
+     scopes:
+       user:
+         - users.profile:read
+         - users.profile:write
+   settings:
+     org_deploy_enabled: false
+     socket_mode_enabled: false
+     token_rotation_enabled: false
+   ```
+2. Click **Install to Workspace** and copy the **User OAuth Token** (`xoxp-…`).
+3. Click CO2 Bar in the menu bar → **Connect Slack…** and paste the token. It is stored in your Keychain. Use **Sync Slack Status** in the menu to pause or resume anytime.
+
 ## Uninstall
 
 1. In the menu, turn off **Launch at Login** and click **Sign Out of Honeycomb**.
